@@ -6,8 +6,8 @@ from game_validate import is_property_free, is_there_enough_money
 def main():
     print("=== Monopoly ===")
     board = create_board()
-    yossi = create_player(1, "yossi")
-    moshe = create_player(2, "moshe")
+    yossi = create_player(1, input('enter name for player one'))
+    moshe = create_player(2, input('enter name for player tow'))
     game_pot = {'balance': 0}
     players = [yossi, moshe]
     i = 0
