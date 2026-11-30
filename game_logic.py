@@ -3,6 +3,15 @@ from board import create_board
 from game_validate import is_property_free, is_there_enough_money
 from navigation import ask_buy_property
 
+def config():
+    print("=== Monopoly ===")
+    board = create_board()
+    player_one = create_player(1, input('enter name for player one'))
+    second_player = create_player(2, input('enter name for player tow'))
+    game_pot = {'balance': 0}
+    players = [player_one, second_player]
+    return  board, game_pot, players
+    
 def create_player(user_id, name):
     player = {
         "id": user_id,

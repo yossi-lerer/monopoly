@@ -1,17 +1,9 @@
-from board import create_board
-from game_logic import create_player, rolling_dice, progressing_steps, transfer_property_owner, money_transfer, process_property
-from navigation import ask_rolling_dice, ask_buy_property
-from game_validate import is_property_free, is_there_enough_money
+from game_logic import rolling_dice, progressing_steps, money_transfer, process_property, config
+from navigation import ask_rolling_dice
 
 def main():
-    print("=== Monopoly ===")
-    board = create_board()
-    player_one = create_player(1, input('enter name for player one'))
-    second_player = create_player(2, input('enter name for player tow'))
-    game_pot = {'balance': 0}
-    players = [player_one, second_player]
+    board, game_pot, players = config()
     i = 0
-   
     while True:
         print(f"\n{players[i]['name']} turn | Balance: {players[i]['balance']} NIS")
         ask_rolling_dice()
