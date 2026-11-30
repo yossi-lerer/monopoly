@@ -1,15 +1,37 @@
-print('''
-=== Monopoly ===
-Noa's turn | Balance: 1500 NIS
-Press Enter to roll
-Dice: 1 + 2 = 3 | Landed on: Tiberias
-Buy Tiberias for 100 NIS? [y/n]: y
-Noa bought Tiberias.
-Balances: Noa 1400 NIS | Daniel 1500 NIS
+from board import create_board
+from game_logic import create_player, rolling_dice, progressing_steps, transfer_property_owner, money_transfer, process_property
+from navigation import ask_rolling_dice, ask_buy_property
+from game_validate import is_property_free, is_there_enough_money
 
-Daniel's turn | Balance: 1500 NIS
-Press Enter to roll
-Dice: 2 + 1 = 3 | Landed on: Tiberias
-Daniel paid Noa 25 NIS in rent.
-Balances: Noa 1425 NIS | Daniel 1475 NIS
-''')
+def main():
+    print("=== Monopoly ===")
+    board = create_board()
+    yossi = create_player(1, "yossi")
+    moshe = create_player(2, "moshe")
+    game_pot = {'balance': 0}
+    players = [yossi, moshe]
+    i = 0
+   
+    while True:
+        print(f"\n{players[i]['name']} turn | Balance: {players[i]['balance']} NIS")
+        ask_rolling_dice()
+        dice = rolling_dice()
+        step = progressing_steps(board, (dice[0] + dice[1]), players[i])
+        print(f"Dice: {dice[0]} + {dice[1]} = {dice[0] + dice[1]} | Landed on: {step['name']}")
+        if step['type'] == "property":
+            process_property(board, players, step, game_pot, i)
+        elif step['type'] == "tax":
+            money_transfer(players[i], game_pot, step['amount'])
+        elif step['type'] == "parking":
+            print("free parking")
+        elif step['type'] == "start":
+            money_transfer(game_pot, players[i], 200)
+        
+        if players[i]['balance'] < 0:
+            print("won")
+            return
+
+        i = 1 if i == 0 else  0 
+
+if __name__ == "__main__":
+    main()
